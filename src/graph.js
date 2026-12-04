@@ -339,16 +339,17 @@ let pan=null,moved=0,down=null,ptr=null;
 // two fingers: pinch to zoom around their middle
 const pts=new Map();let pinch=null;
 function pinchState(){const[a,b]=[...pts.values()];const r=cv.getBoundingClientRect();return{d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,mx:(a[0]+b[0])/2-r.left-W/2,my:(a[1]+b[1])/2-r.top-H/2}}
-cv.onpointerdown=ev=>{pts.set(ev.pointerId,[ev.clientX,ev.clientY]);if(pts.size===2){if(drag){drag=null;alphaT=0}pan=null;moved=99;const p=pinchState();pinch={...p,z:tgt.z,x:tgt.x,y:tgt.y};return}if(pts.size>2)return;cv.setPointerCapture(ev.pointerId);moved=0;down=[ev.clientX,ev.clientY];const n=pick(ev);if(n){drag=n;alphaT=.3;n.vx=n.vy=0}else pan={x:ev.clientX-tgt.x,y:ev.clientY-tgt.y};cv.style.cursor='grabbing'};
+cv.onpointerdown=ev=>{pts.set(ev.pointerId,[ev.clientX,ev.clientY]);if(pts.size===2){if(drag){drag=null;alphaT=0}pan=null;moved=99;const p=pinchState();tgt.x=cam.x;tgt.y=cam.y;tgt.z=cam.z;pinch={...p,z:cam.z,x:cam.x,y:cam.y};return}if(pts.size>2)return;cv.setPointerCapture(ev.pointerId);moved=0;down=[ev.clientX,ev.clientY];const n=pick(ev);if(n){drag=n;alphaT=.3;n.vx=n.vy=0}else pan={x:ev.clientX-tgt.x,y:ev.clientY-tgt.y};cv.style.cursor='grabbing'};
 cv.onpointercancel=ev=>{pts.delete(ev.pointerId);if(pts.size<2)pinch=null;drag=null;pan=null;down=null};
-cv.onpointerup=ev=>{pts.delete(ev.pointerId);if(pinch){if(pts.size<2)pinch=null;drag=null;pan=null;return}const was=drag;if(was&&was.goal&&moved>4){was.goal=[was.x,was.y];if(was.home)was.home=[was.x,was.y]}drag=null;ptr=null;pan=null;alphaT=0;cv.style.cursor=hover?'pointer':'default';
+cv.onpointerup=ev=>{pts.delete(ev.pointerId);if(pinch){if(pts.size<2){pinch=null;const q=[...pts.values()][0];if(q){pan={x:q[0]-tgt.x,y:q[1]-tgt.y};down=q.slice()}}drag=null;return}const was=drag;if(was&&was.goal&&moved>4){was.goal=[was.x,was.y];if(was.home)was.home=[was.x,was.y]}drag=null;ptr=null;pan=null;alphaT=0;cv.style.cursor=hover?'pointer':'default';
   if(moved<5){const n=pick(ev);if(!n&&narrow()&&(isOpen('no-left')||isOpen('no-right'))){panels(false,false,false);return}select(n,true)}};
 cv.onpointermove=ev=>{if(pts.has(ev.pointerId))pts.set(ev.pointerId,[ev.clientX,ev.clientY]);
-  if(pinch&&pts.size===2){const p=pinchState(),z=Math.min(7,Math.max(.12,pinch.z*p.d/pinch.d));tgt.x=cam.x=p.mx-(pinch.mx-pinch.x)*z/pinch.z;tgt.y=cam.y=p.my-(pinch.my-pinch.y)*z/pinch.z;tgt.z=z;return}
+  if(pinch&&pts.size===2){const p=pinchState(),z=Math.min(7,Math.max(.12,pinch.z*p.d/pinch.d));tgt.x=cam.x=p.mx-(pinch.mx-pinch.x)*z/pinch.z;tgt.y=cam.y=p.my-(pinch.my-pinch.y)*z/pinch.z;tgt.z=cam.z=z;return}
   if(down)moved=Math.max(moved,Math.hypot(ev.clientX-down[0],ev.clientY-down[1]));
   if(drag&&moved>4){ptr=[ev.clientX,ev.clientY];if(alpha<.3)alpha=.3;tip();return}
   if(pan&&moved>2){tgt.x=cam.x=ev.clientX-pan.x;tgt.y=cam.y=ev.clientY-pan.y;return}
   const n=pick(ev);if(n!==hover){hover=n;cv.style.cursor=n?'pointer':'default'}tip(ev,n)};
+cv.addEventListener('gesturestart',e=>e.preventDefault());
 cv.onpointerleave=()=>{hover=null;tip()};
 cv.ondblclick=ev=>{const n=pick(ev);if(!n)return fit();sel=n;st.focus=n;st.mode='local';syncMode();refresh(true);show(n)};
 cv.onwheel=ev=>{ev.preventDefault();const r=cv.getBoundingClientRect(),mx=ev.clientX-r.left-W/2,my=ev.clientY-r.top-H/2;const f=Math.exp(-ev.deltaY*(ev.ctrlKey?.01:.0018));
