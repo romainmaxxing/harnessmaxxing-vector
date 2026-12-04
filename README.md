@@ -17,6 +17,8 @@ them. See at a glance what Claude knows, where it lives, which sessions touched 
   up to that day, or press play to replay the activity.
 - Search (`/`), filters by project, type of item and type of link, colours by type or by project, `[` and `]` to
   close the side panels. The interface follows the Harness theme (light or dark) and speaks English or French.
+- **On a phone**: the side panels become drawers over the map (closed at start), tapping an item opens its details,
+  tapping the empty map closes them, and two fingers pinch to zoom.
 - **Presentation mode**: when you hide information in Harness (the eye button, or Shift+P), Vector redraws in place
   with generic names (Project 1, Topic 4, Session 12) and no excerpt or path.
 

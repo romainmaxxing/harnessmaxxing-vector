@@ -97,6 +97,23 @@ export const CSS = `
 .gv.gv-wait{grid-template-columns:1fr!important;grid-template-rows:none!important}.gv-wait{display:grid;place-items:center;align-content:center;gap:10px;color:var(--muted-foreground);font-size:13px}
 .gv-wait .gv-ld{width:150px;height:100px}.gv-ld line{stroke:var(--primary);stroke-opacity:.5;stroke-width:1.3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:gvdraw 3s ease-in-out infinite}.gv-ld circle{fill:var(--muted-foreground);opacity:0;transform-box:fill-box;transform-origin:center;animation:gvpop 3s ease-out infinite}.gv-ld circle.p{fill:var(--primary)}.gv-ld circle.hub{fill:var(--primary);opacity:1;animation:gvhub 3s ease-in-out infinite}@keyframes gvdraw{0%{stroke-dashoffset:1;opacity:0}12%{opacity:1}45%,78%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}@keyframes gvpop{0%{opacity:0;transform:scale(.3)}22%,78%{opacity:.85;transform:none}100%{opacity:0;transform:scale(.7)}}@keyframes gvhub{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}.gv-wait .step{min-height:18px;transition:opacity .25s}.gv-wait .step.out{opacity:0}.gv-wait .sub{font-size:11.5px;opacity:.7;margin-top:-4px}.gv .gv-busy{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:30;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 20px 12px;border-radius:14px;font-size:12.5px;color:var(--muted-foreground);pointer-events:none;animation:gvfadein .2s ease}.gv .gv-busy .gv-ld{width:96px;height:64px}.gv.gv-loading canvas{opacity:.45;filter:saturate(.6);transition:opacity .25s,filter .25s}@keyframes gvfadein{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){.gv-ld line,.gv-ld circle{animation:none!important;opacity:.85;stroke-dashoffset:0}.gv .gv-busy{animation:none}}
 @media (max-width:1180px){.gv{--lw:220px;--rw:290px}.gv #left .pad{--w:220px}.gv #side .pad{--w:290px}}
+@media (max-width:760px){
+.gv{grid-template-columns:minmax(0,1fr)}
+.gv main{grid-column:1;grid-row:1}
+.gv aside{position:absolute;top:0;bottom:0;z-index:20;transition:transform .26s cubic-bezier(.2,.8,.2,1),box-shadow .26s;box-shadow:0 10px 40px rgb(0 0 0/.3)}
+.gv #left{left:0;width:min(86%,300px)}.gv #side{right:0;width:min(92%,380px)}
+.gv.no-left #left{transform:translateX(-102%);box-shadow:none}.gv.no-right #side{transform:translateX(102%);box-shadow:none}
+.gv #left .pad,.gv #side .pad{--w:100%}
+.gv #top{left:8px;right:8px;top:8px;flex-wrap:wrap}
+.gv #badges{order:3;width:100%;overflow-x:auto;scrollbar-width:none}
+.gv .tools button{height:34px;min-width:34px}.gv .tools button span{display:none}
+.gv #timeline{left:8px;right:8px;bottom:8px;padding:6px 9px 5px;gap:3px 8px}
+.gv .tlhead>span:first-child{display:none}
+.gv #bars{height:24px;gap:2px}.gv #bars div span{display:none}
+.gv #tip{display:none}
+.gv .row,.gv .list a,.gv .ck{min-height:34px}
+.gv .pclose{width:36px;height:36px}
+}
 @media (prefers-reduced-motion:reduce){.gv,.gv *{animation:none!important;transition:none!important}}
 `;
 export const EXTRA = `
