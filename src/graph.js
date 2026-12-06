@@ -276,15 +276,15 @@ function draw(ts){
   const curve=e=>e.k==='link'||e.k==='mention'||e.k==='wrote'||e.k==='read';
   const ctrl=e=>{const mx=(e.s.x+e.t.x)/2,my=(e.s.y+e.t.y)/2,dx=e.t.x-e.s.x,dy=e.t.y-e.s.y;return[mx-dy*.18,my+dx*.18]};
   for(const k of Object.keys(LINKS)){if(!st.ek.has(k))continue;const L=LINKS[k];
-    for(const pass of [0,1]){ // 0: dimmed, 1: highlighted
+    for(const layer of [0,1]){ // 0: dimmed, 1: highlighted
       cx.beginPath();let any=false;
-      for(const e of VE){if(e.k!==k)continue;const on=focusN&&(e.s===focusN||e.t===focusN);if((pass===1)!==!!on)continue;
+      for(const e of VE){if(e.k!==k)continue;const on=focusN&&(e.s===focusN||e.t===focusN);if((layer===1)!==!!on)continue;
         const a=Math.min(e.s.v,e.t.v);if(a<.05)continue;any=true;cx.moveTo(e.s.x,e.s.y);if(curve(e)){const[c1,c2]=ctrl(e);cx.quadraticCurveTo(c1,c2,e.t.x,e.t.y)}else cx.lineTo(e.t.x,e.t.y)}
       if(!any)continue;
       const base=k==='tree'?.28:k==='in'?.35:k==='link'?.45:k==='mention'?.32:.5;
-      cx.strokeStyle=k==='tree'&&pass===0?rgba(TH.mute,base*dim*(health?.5:1)*(DARK?1:.9)):rgba(L.col,pass?.95:base*dim*(health?.4:1));
-      cx.lineWidth=(pass?1.8:k==='tree'?.8:1)/z;
-      if(L.dash&&(pass||z>.6)){cx.setLineDash(L.dash.map(v=>v/z));cx.lineDashOffset=pass&&st.anim?-T*14/z:0}else cx.setLineDash([]);
+      cx.strokeStyle=k==='tree'&&layer===0?rgba(TH.mute,base*dim*(health?.5:1)*(DARK?1:.9)):rgba(L.col,layer?.95:base*dim*(health?.4:1));
+      cx.lineWidth=(layer?1.8:k==='tree'?.8:1)/z;
+      if(L.dash&&(layer||z>.6)){cx.setLineDash(L.dash.map(v=>v/z));cx.lineDashOffset=layer&&st.anim?-T*14/z:0}else cx.setLineDash([]);
       cx.stroke()}}
   cx.setLineDash([]);
   // flowing particles: what sessions wrote, and around the focused node
